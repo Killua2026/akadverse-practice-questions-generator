@@ -1,0 +1,27 @@
+# Runtime database — created automatically on first run
+akadverse_practice.db
+
+# Environment variables — contains machine-specific paths, never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
