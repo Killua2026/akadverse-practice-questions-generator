@@ -1,5 +1,5 @@
 # AkadVerse: Practice Questions Generator
-### Tier 5 Learning AI Tool | Microservice Port: `8010`
+### Tier 5 Learning AI Tool | Microservice Port: `8017`
 
 > A student-facing exam preparation tool. Generates practice questions that
 > deliberately mirror the style, structure, and difficulty of questions already
@@ -60,7 +60,7 @@ number of questions, preferred formats, and difficulty level. The service:
 
 ## How It Differs from the Sample Questions Generator
 
-| | Sample Questions Generator (port 8009) | Practice Questions Generator (port 8010) |
+| | Sample Questions Generator (port 8009) | Practice Questions Generator (port 8017) |
 |---|---|---|
 | Who uses it | Faculty (lecturers) | Students |
 | Purpose | Create the question bank | Generate unique practice from that bank |
@@ -318,7 +318,7 @@ If that file is also not found:
 From inside your project folder with the virtual environment activated:
 
 ```bash
-uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8010 --reload
+uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8017 --reload
 ```
 
 **Expected startup output when `.env` is configured correctly:**
@@ -329,7 +329,7 @@ uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8010 --reload
 [Startup] Found 'C:\...\akadverse_questions.db'. RAG index will be built on the first /generate-practice request (requires API key from request payload).
 [Startup] Ready.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:8017 (Press CTRL+C to quit)
 ```
 
 **Expected startup output when path is wrong or `.env` is missing:**
@@ -543,7 +543,7 @@ statistics. Always call this first to verify setup.
 With the server running, open:
 
 ```
-http://127.0.0.1:8010/docs
+http://127.0.0.1:8017/docs
 ```
 
 ---
@@ -762,7 +762,7 @@ will show the specific error.
 
 **`Address already in use` on startup**
 
-Port 8010 is occupied. Use a different port:
+Port 8017 is occupied. Use a different port:
 ```bash
 uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8011 --reload
 ```
@@ -798,11 +798,11 @@ direct consumer of the question bank produced by:
 
 It operates alongside:
 
-- Concept Explainer (Port 8006)
-- External Resources Puller (Port 8007)
-- Assignment Generator (Port 8008)
-- Note-to-Audio Converter (Port 8011)
-- Notes Creator (Port 8012)
+- Concept Explainer
+- External Resources Puller 
+- Assignment Generator 
+- Note-to-Audio Converter 
+- Notes Creator
 
 The `assessment.completed` Kafka event published by this service is consumed
 by the Insight Engine and student notification services in production.

@@ -1,6 +1,6 @@
 """
 AkadVerse Practice Questions Generator (Exam Prep)
-Tier 5 | Microservice Port: 8010
+Tier 5 | Microservice Port: 8017
 ========================================================================
 v1.0 - Initial build.
 
@@ -41,7 +41,7 @@ Architecture:
     akadverse_practice.db (simulates PostgreSQL).
   - Three session states: active / submitted / completed.
   - Timer enforced server-side. Late submissions are accepted but flagged.
-  - Port: 8010
+  - Port: 8017
 
 Endpoints:
   POST /generate-practice      — Generate questions + create a session
@@ -795,7 +795,7 @@ async def lifespan(_: "FastAPI") -> AsyncIterator[None]:
 
     print(
         "[Startup] Ready. Run with: "
-        "uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8010 --reload"
+        "uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8017 --reload"
     )
     yield
     print("[Shutdown] AkadVerse Practice Questions Generator stopped.")
@@ -1540,5 +1540,5 @@ async def health_check():
 
 
 # =========================================================
-# Run: uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8010 --reload
+# Run: uvicorn practice_questions_generator:app --host 127.0.0.1 --port 8017 --reload
 # =========================================================
